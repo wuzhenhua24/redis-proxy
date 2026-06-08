@@ -1,5 +1,8 @@
 <script setup lang="ts">
-import * as echarts from 'echarts';
+import * as echarts from 'echarts/core';
+import { BarChart } from 'echarts/charts';
+import { GridComponent, TooltipComponent } from 'echarts/components';
+import { CanvasRenderer } from 'echarts/renderers';
 import { Refresh } from '@element-plus/icons-vue';
 import { computed, nextTick, onMounted, ref, watch } from 'vue';
 import ConvergenceStatusHelp from '../components/ConvergenceStatusHelp.vue';
@@ -7,6 +10,8 @@ import MetricStrip from '../components/MetricStrip.vue';
 import StatusTag from '../components/StatusTag.vue';
 import { useControlPlaneStore } from '../stores/controlPlane';
 import { compactHash, convergenceTone, formatDateTime, planTone } from '../utils/status';
+
+echarts.use([BarChart, GridComponent, TooltipComponent, CanvasRenderer]);
 
 const store = useControlPlaneStore();
 const chartEl = ref<HTMLDivElement>();

@@ -1,11 +1,16 @@
 <script setup lang="ts">
-import * as echarts from 'echarts';
+import * as echarts from 'echarts/core';
+import { LineChart } from 'echarts/charts';
+import { GridComponent, TooltipComponent } from 'echarts/components';
+import { CanvasRenderer } from 'echarts/renderers';
 import { Refresh } from '@element-plus/icons-vue';
 import { nextTick, onMounted, ref } from 'vue';
 import MetricStrip from '../components/MetricStrip.vue';
 import { api } from '../api/client';
 import { useControlPlaneStore } from '../stores/controlPlane';
 import { formatDateTime } from '../utils/status';
+
+echarts.use([LineChart, GridComponent, TooltipComponent, CanvasRenderer]);
 
 const store = useControlPlaneStore();
 const chartEl = ref<HTMLDivElement>();
